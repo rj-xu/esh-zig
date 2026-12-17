@@ -1,0 +1,23 @@
+[workspace]
+name = "esh-zig"
+version = "0.1.0"
+description = "Three-stage RISC-V bare-metal shell based on google/esh"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[dependencies]
+# Zig 0.16 API is required by the source tree.
+zig-compiler = "0.16.*"
+# LLVM binaries, including llvm-objcopy for raw stage images.
+llvm = ">=20,<24"
+llvmdev = ">=20,<24"
+# Required by lldb-dap on Windows.
+python = ">=3.11,<4"
+# Provides lldb-dap for VSCode.
+lldb = ">=20,<24"
+
+[tasks]
+build = "zig build"
+test = "zig build test"
+run = "zig build run"
+debug = "zig build debug"

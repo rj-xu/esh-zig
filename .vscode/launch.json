@@ -1,0 +1,41 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug bootrom (stage 1)",
+      "type": "lldb-dap",
+      "request": "attach",
+      "program": "${workspaceFolder}/zig-out/bin/bootrom",
+      "preLaunchTask": "qemu-gdb",
+      "postDebugTask": "qemu-kill",
+      "attachCommands": [
+        "gdb-remote localhost:1234",
+        "breakpoint set --address 0x20000000 --hardware"
+      ]
+    },
+    {
+      "name": "Debug bootloader (stage 2)",
+      "type": "lldb-dap",
+      "request": "attach",
+      "program": "${workspaceFolder}/zig-out/bin/bootloader",
+      "preLaunchTask": "qemu-gdb",
+      "postDebugTask": "qemu-kill",
+      "attachCommands": [
+        "gdb-remote localhost:1234",
+        "breakpoint set --name bootmain --hardware"
+      ]
+    },
+    {
+      "name": "Debug firmware (stage 3)",
+      "type": "lldb-dap",
+      "request": "attach",
+      "program": "${workspaceFolder}/zig-out/bin/esh",
+      "preLaunchTask": "qemu-gdb",
+      "postDebugTask": "qemu-kill",
+      "attachCommands": [
+        "gdb-remote localhost:1234",
+        "breakpoint set --name kmain --hardware"
+      ]
+    }
+  ]
+}
